@@ -77,21 +77,29 @@
 <body id="top">
 <header><div class="wrap">
   <a class="logo" href="#top">DR / Portfolio</a>
-  <nav><a href="#about">About</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#disciplines">Disciplines</a><a href="#contact">Contact</a></nav>
+  <nav><a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#disciplines">Disciplines</a><a href="#contact">Contact</a></nav>
   <span class="status">Open to roles · EMEA · Remote / Hybrid</span>
 </div></header>
 
 <div class="wrap hero">
   <div class="eyebrow">Darya Randa · Animator / Motion Designer · Warsaw</div>
   <h1>Story to<br><em>final frame.</em></h1>
-  <p class="lead">16+ years in visual creative – from print and outdoor ads to motion design and today’s AI video production. I build mobile-game video creatives and AI short dramas end to end: hook, script, storyboard, generation and edit.</p>
-  <div class="tags"><span>AI video production</span><span>Visual storytelling</span><span>Motion design</span><span>Gaming industry</span></div>
+  <p class="lead">I’m a motion designer and animator with 16+ years in visual design. I develop visual styles, storyboard stories and bring them to life through motion, from character animation and short-form narratives to campaigns and game advertising.</p>
+  <div class="tags"><span>Motion design</span><span>Animation</span><span>Visual storytelling</span><span>Visual development</span></div>
 </div>
+
+<section id="work"><div class="wrap">
+  <div class="sec-head">
+    <div><div class="label">Selected work</div><h2>Animation &amp; <em>visual storytelling</em></h2>
+      <p class="tools" style="margin-top:14px">My showreel and selected work for Manor Matters and Mystery Matters at VOKI Games.</p></div>
+  </div>
+  <div id="groups"></div>
+</div></section>
 
 <section id="about"><div class="wrap about">
   <div class="label">About</div>
   <h2 style="margin-bottom:24px">Creative <em>profile</em></h2>
-  <p>Marketing Creator at VOKI Games, creating mystery stories, cinematic hooks and AI short dramas for Manor Matters &amp; Mystery Matters. Before that – marketing ads, explainers and product animation for Elbax, BP Mobile, Journey and BGSoft, plus years of freelance work on Upwork: ads, titles, logos, lip-sync and character animation.</p>
+  <p>My background in animated film, motion graphics and graphic design shapes how I approach a project, from defining its visual language to refining the rhythm of the final edit. At VOKI Games, I’ve worked on cinematic stories and advertising for Manor Matters and Mystery Matters. My work with Elbax, BP Mobile, Journey, BGSoft and freelance clients spans explainers, product animation, titles and character animation. I use AI-assisted tools alongside established animation and editing techniques where they serve the project.</p>
 </div></section>
 
 <section id="experience"><div class="wrap">
@@ -108,22 +116,13 @@
   </div>
 </div></section>
 
-<section id="work"><div class="wrap">
-  <div class="sec-head">
-    <div><div class="label">Selected work</div><h2>Manor Matters &amp; <em>Mystery Matters</em></h2>
-      <p class="tools" style="margin-top:14px">All videos below were made at VOKI Games (2025 – now), except the showreel.</p></div>
-    <div class="tools">Seedance · Kling – video<br>ElevenLabs – sound<br>GPT Image · Gemini – images</div>
-  </div>
-  <div id="groups"></div>
-</div></section>
-
 <section id="disciplines"><div class="wrap">
   <div class="label">What I do</div>
   <h2 style="margin-bottom:44px">End-to-end <em>creative work</em></h2>
   <div class="disc">
-    <div><b>01</b><h4>Concept &amp; story</h4><p>Hooks, plots and scripts built on storytelling frameworks.</p></div>
-    <div><b>02</b><h4>Creative production</h4><p>Character references, storyboards, AI frames and video generation.</p></div>
-    <div><b>03</b><h4>Editing &amp; delivery</h4><p>Edit, sound, voice-over and packshot – ready for launch.</p></div>
+    <div><b>01</b><h4>Concept &amp; story</h4><p>Concepts, scripts and storyboards that establish the story, tone and pacing.</p></div>
+    <div><b>02</b><h4>Visual development &amp; animation</h4><p>Visual references, character design exploration and motion, with AI-assisted production where it fits.</p></div>
+    <div><b>03</b><h4>Editing &amp; delivery</h4><p>Editing, sound and voice-over to bring the sequence together for delivery.</p></div>
   </div>
 </div></section>
 
@@ -150,7 +149,8 @@
   const groups = {};
   (window.VIDEOS || []).forEach(v => (groups[v.group || "Work"] ||= []).push(v));
   const root = document.getElementById("groups");
-  for (const [name, list] of Object.entries(groups)) {
+  const orderedGroups = Object.entries(groups).sort(([first], [second]) => Number(second === "Showreel") - Number(first === "Showreel"));
+  for (const [name, list] of orderedGroups) {
     const h = document.createElement("h3"); h.textContent = `${name} · ${list.length}`; root.append(h);
     const g = document.createElement("div"); g.className = "grid" + (list.every(v => v.vertical === false) ? " wide" : "");
     list.forEach(v => {
